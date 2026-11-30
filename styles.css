@@ -1503,6 +1503,69 @@ kbd {
   font-weight: 650;
 }
 
+/* ---------- 参考歌单 ---------- */
+
+.reference {
+  margin-top: 26px;
+  padding: 18px 20px;
+  border: 1px solid rgba(248, 237, 221, 0.09);
+  border-radius: var(--radius-md);
+  background: rgba(248, 237, 221, 0.018);
+}
+
+.reference-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.reference-head h2 {
+  margin: 8px 0 0;
+  color: var(--cream-dim);
+  font-size: clamp(20px, 2vw, 26px);
+  font-weight: 720;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+}
+
+.reference-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 14px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.reference-list li {
+  padding: 5px 10px;
+  border: 1px solid rgba(248, 237, 221, 0.09);
+  border-radius: 6px;
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 0.02em;
+}
+
+.reference-desc {
+  margin: 0;
+  color: var(--faint);
+  font-size: 9.5px;
+  line-height: 1.8;
+}
+
+.reference-desc a {
+  margin-left: 4px;
+  color: var(--accent-2);
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 180, 92, 0.35);
+  text-underline-offset: 2px;
+}
+
+.reference-desc a:hover {
+  color: var(--cream);
+}
+
 /* ---------- 音乐授权 ---------- */
 
 .credits {
@@ -2124,6 +2187,18 @@ kbd {
 
   .credits-head {
     display: block;
+  }
+
+  .reference {
+    padding: 15px 15px;
+  }
+
+  .reference-head {
+    display: block;
+  }
+
+  .reference-list {
+    margin: 12px 0;
   }
 
   .credits-note {

@@ -46,6 +46,20 @@ python -m http.server 8000
 └── README.md
 ```
 
+## 分类 BGM 试听台（本地试听）
+
+页面另外提供 [本地分类试听台](audition.html)，按以下五个分类准备好音频槽位：
+
+- **精英对决** — LALALA FUNK、FEVER PITCH
+- **压迫感 / 反派气场** — ARCONJO、HEMIAN、DESTROY(毁灭)、囚笼、RED ALERT
+- **抒情 / 温情时刻** — 阿苏拉则、RISE、天空之城、穿越时空的思念、风居住的街道、River Flows in You
+- **哀伤 / 诀别场景** — CALL OF SILENCE、诀别书、若梦、只要平凡
+- **TONY老师 / “小奶狗”出场** — Stay with me
+
+该页面不包含这些曲目的音频文件。它只提供本地文件槽位：点击槽位选择你自己电脑里的音频，即可试听；文件不会上传，也不会写入仓库。支持批量载入、播放/暂停、进度、循环和音量控制。
+
+在线地址：https://kitjay-github.github.io/hongguo-bgm-player/audition.html
+
 ## 音乐授权
 
 内置 BGM 均来自 [Kevin MacLeod](https://incompetech.com/) 的免费授权曲库，采用 [Creative Commons Attribution 4.0（CC BY 4.0）](https://creativecommons.org/licenses/by/4.0/) 许可，可免费使用。音频未做修改，页面与 [CREDITS.md](CREDITS.md) 已按许可要求署名。
