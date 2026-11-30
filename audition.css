@@ -2,6 +2,10 @@
    分类 BGM 试听台 · 页面专属样式
    ========================================================= */
 
+.audition-page .import-btn {
+  white-space: nowrap;
+}
+
 .audition-page .audition-hero {
   padding-block: clamp(30px, 3.8vw, 50px) clamp(24px, 3vw, 38px);
 }
@@ -19,6 +23,85 @@
   --accent-2: #ffb45c;
   --accent-soft: rgba(255, 90, 54, 0.3);
   --accent-glow: rgba(255, 90, 54, 0.14);
+}
+
+.audition-page .player-top,
+.audition-page .player-main,
+.audition-page .transport {
+  position: relative;
+  z-index: 1;
+}
+
+.mood-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.mood-backdrop__word {
+  position: absolute;
+  top: 48%;
+  right: -1%;
+  color: var(--accent);
+  font-family: var(--font-display);
+  font-size: clamp(140px, 19vw, 250px);
+  font-weight: 700;
+  letter-spacing: -0.08em;
+  line-height: 0.8;
+  opacity: 0.065;
+  white-space: nowrap;
+  transform: translateY(-50%) rotate(-6deg);
+  transition:
+    color 0.45s ease,
+    opacity 0.45s ease;
+}
+
+.mood-backdrop__en {
+  position: absolute;
+  top: 26%;
+  left: 3.2%;
+  color: var(--accent-2);
+  font-family: var(--font-sans);
+  font-size: 8px;
+  font-weight: 650;
+  letter-spacing: 0.38em;
+  opacity: 0.28;
+  text-transform: uppercase;
+  writing-mode: vertical-rl;
+}
+
+.mood-backdrop__line {
+  position: absolute;
+  bottom: 106px;
+  left: 4%;
+  max-width: 310px;
+  padding-left: 10px;
+  border-left: 1px solid var(--accent-soft);
+  color: rgba(248, 237, 221, 0.26);
+  font-size: 9.5px;
+  letter-spacing: 0.04em;
+  line-height: 1.8;
+}
+
+.mood-backdrop.is-active .mood-backdrop__word {
+  opacity: 0.085;
+}
+
+.mood-backdrop.is-swapping {
+  animation: mood-backdrop-in 0.6s var(--ease-out) both;
+}
+
+@keyframes mood-backdrop-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .audition-page .player-mood {
@@ -325,6 +408,20 @@
     gap: 10px;
   }
 
+  .audition-page .brand-copy > span {
+    display: none;
+  }
+
+  .audition-page .topbar-actions {
+    flex: 0 0 auto;
+  }
+
+  .audition-page .import-btn {
+    flex: 0 0 auto;
+    padding: 8px 11px;
+    font-size: 10px;
+  }
+
   .audition-page .now-playing {
     gap: 7px;
     font-size: 9px;
@@ -332,6 +429,21 @@
   }
 
   .audition-page .player-mood {
+    display: none;
+  }
+
+  .mood-backdrop__word {
+    right: -8%;
+    font-size: clamp(110px, 30vw, 180px);
+    opacity: 0.05;
+  }
+
+  .mood-backdrop.is-active .mood-backdrop__word {
+    opacity: 0.06;
+  }
+
+  .mood-backdrop__en,
+  .mood-backdrop__line {
     display: none;
   }
 

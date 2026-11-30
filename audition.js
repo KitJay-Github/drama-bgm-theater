@@ -1,5 +1,5 @@
 /* =========================================================
-   分类 BGM 试听台 · 本地音频槽位
+   压迫感 / 反派气场 · 30 秒循环试听台
    本页不包含任何内置音频。用户选择文件后仅在浏览器内播放。
    ========================================================= */
 
@@ -38,74 +38,70 @@
     return `rgba(${rgb[0]}, ${rgb[1]}, ${rgb[2]}, ${alpha})`;
   }
 
+  const PREVIEW_SECONDS = 30;
+
   const GLYPHS = {
-    "LALALA FUNK": "L",
-    "FEVER PITCH": "F",
     ARCONJO: "A",
     HEMIAN: "H",
     "DESTROY(毁灭)": "毁",
     "囚笼": "囚",
     "RED ALERT": "R",
-    "阿苏拉则": "阿",
-    RISE: "R",
-    "天空之城": "空",
-    "穿越时空的思念": "念",
-    "风居住的街道": "风",
-    "River Flows in You": "R",
-    "CALL OF SILENCE": "C",
-    "诀别书": "诀",
-    "若梦": "梦",
-    "只要平凡": "凡",
-    "Stay with me": "S",
+  };
+
+  const TRACK_STYLES = [
+    { accent: "#ff5a36", accent2: "#ffb45c" },
+    { accent: "#ff9a6a", accent2: "#ffd19b" },
+    { accent: "#ffb02e", accent2: "#ff6438" },
+    { accent: "#8aa4ff", accent2: "#c8b8ff" },
+    { accent: "#58d9c9", accent2: "#7ca4ff" },
+  ];
+
+  const MOOD_TEXTS = {
+    default: {
+      word: "压迫",
+      en: "PRESSURE",
+      line: "空气先一步跪下，声音还没到场。",
+    },
+    ARCONJO: {
+      word: "威压",
+      en: "ARCONJO",
+      line: "他还没开口，房间里的声音已经先低了半度。",
+    },
+    HEMIAN: {
+      word: "沉默",
+      en: "HEMIAN",
+      line: "沉默不是空白，是风暴把呼吸收了起来。",
+    },
+    "DESTROY(毁灭)": {
+      word: "毁灭",
+      en: "DESTROY",
+      line: "有些登场不需要台词，世界自己会碎。",
+    },
+    "囚笼": {
+      word: "囚笼",
+      en: "THE CAGE",
+      line: "门已经落锁，连逃跑的念头都被看穿。",
+    },
+    "RED ALERT": {
+      word: "警戒",
+      en: "RED ALERT",
+      line: "红色亮起，所有人同时想起谁才是主角。",
+    },
   };
 
   const CATEGORIES = [
     {
-      id: "elite",
-      no: "01",
-      name: "精英对决",
-      en: "ELITE SHOWDOWN",
-      accent: "#ffd35a",
-      accent2: "#ff7b3c",
-      tracks: ["LALALA FUNK", "FEVER PITCH"],
-    },
-    {
       id: "villain",
-      no: "02",
+      no: "01",
       name: "压迫感 / 反派气场",
       en: "PRESSURE / VILLAIN",
       accent: "#ff5a36",
       accent2: "#ffb45c",
       tracks: ["ARCONJO", "HEMIAN", "DESTROY(毁灭)", "囚笼", "RED ALERT"],
     },
-    {
-      id: "warm",
-      no: "03",
-      name: "抒情 / 温情时刻",
-      en: "LYRICAL / WARM",
-      accent: "#ffb1b7",
-      accent2: "#ffd7a1",
-      tracks: ["阿苏拉则", "RISE", "天空之城", "穿越时空的思念", "风居住的街道", "River Flows in You"],
-    },
-    {
-      id: "grief",
-      no: "04",
-      name: "哀伤 / 诀别场景",
-      en: "GRIEF / FAREWELL",
-      accent: "#8aa4ff",
-      accent2: "#c8b8ff",
-      tracks: ["CALL OF SILENCE", "诀别书", "若梦", "只要平凡"],
-    },
-    {
-      id: "entrance",
-      no: "05",
-      name: "TONY老师 / “小奶狗”出场",
-      en: "THE ENTRANCE",
-      accent: "#58d9c9",
-      accent2: "#7ca4ff",
-      tracks: ["Stay with me"],
-    },
   ];
+
+  const TOTAL_TRACKS = CATEGORIES.reduce((total, category) => total + category.tracks.length, 0);
 
   const els = {
     player: $("player"),
@@ -135,6 +131,10 @@
     toast: $("toast"),
     audio: $("auditionAudio"),
     visualizer: $("visualizer"),
+    moodBackdrop: $("moodBackdrop"),
+    moodWord: $("moodWord"),
+    moodEn: $("moodEn"),
+    moodLine: $("moodLine"),
   };
 
   const state = {
@@ -217,6 +217,35 @@
     return state.slots.filter((slot) => Boolean(slot.url));
   }
 
+  function previewLimit() {
+    const duration = els.audio.duration;
+    if (Number.isFinite(duration) && duration > 0) return Math.min(PREVIEW_SECONDS, duration);
+    return PREVIEW_SECONDS;
+  }
+
+  function enforcePreviewLoop() {
+    if (!state.isPlaying || !currentSlot()) return;
+    const limit = previewLimit();
+    if (!Number.isFinite(limit) || limit <= 0) return;
+    if (els.audio.currentTime >= limit - 0.03) {
+      try {
+        els.audio.currentTime = 0;
+      } catch (error) {
+        /* wait for metadata */
+      }
+    }
+  }
+
+  function updateMoodBackdrop(slot) {
+    if (!els.moodBackdrop) return;
+    const mood = slot ? MOOD_TEXTS[slot.title] || MOOD_TEXTS.default : MOOD_TEXTS.default;
+    els.moodWord.textContent = mood.word;
+    els.moodEn.textContent = mood.en;
+    els.moodLine.textContent = mood.line;
+    els.moodBackdrop.classList.toggle("is-active", Boolean(slot));
+    restartClass(els.moodBackdrop, "is-swapping");
+  }
+
   function isAudioFile(file) {
     return Boolean(
       file &&
@@ -256,38 +285,40 @@
   function updateStageUI(slot) {
     if (!slot) {
       applyTheme(defaultAccent, defaultAccent2);
-      els.nowIndex.textContent = "-- / 18";
-      els.playerMood.textContent = "LOCAL ONLY";
-      els.sceneKicker.textContent = "LOCAL AUDITION · 18 SLOTS";
+      els.nowIndex.textContent = `-- / ${String(TOTAL_TRACKS).padStart(2, "0")}`;
+      els.playerMood.textContent = "PRESSURE / VILLAIN";
+      els.sceneKicker.textContent = `LOCAL AUDITION · ${TOTAL_TRACKS} SLOTS`;
       els.trackTitle.textContent = "准备试听";
-      els.trackDesc.textContent = "点击下方任意槽位，从电脑中选择对应的音频文件。可以逐首载入，也可以按分类全部载入。";
+      els.trackDesc.textContent = "点击下方任意槽位，从电脑中选择对应的音频文件。每首只循环播放前 30 秒，也可以一次把 5 首全部载入。";
       els.trackTitle.title = "";
       els.discScene.textContent = "AUDITION";
       els.discGlyph.textContent = "♪";
-      setChips([["LOCAL", "仅本机"], ["MODE", "循环播放"], ["UPLOAD", "不上传"]]);
+      setChips([["LOCAL", "仅本机"], ["PREVIEW", "30 秒循环"], ["UPLOAD", "不上传"]]);
       els.trackCredit.textContent = "LOCAL FILE · 尚未载入音频";
       els.trackCredit.title = "";
+      updateMoodBackdrop(null);
       restartClass(els.trackTitle, "is-swapping");
       restartClass(els.trackDesc, "is-swapping");
       return;
     }
 
     applyTheme(slot.accent, slot.accent2);
-    els.nowIndex.textContent = `${slot.no} / 18`;
-    els.playerMood.textContent = `LOCAL · ${slot.categoryName}`;
+    els.nowIndex.textContent = `${slot.no} / ${String(TOTAL_TRACKS).padStart(2, "0")}`;
+    els.playerMood.textContent = "PRESSURE / VILLAIN";
     els.sceneKicker.textContent = `LOCAL SLOT ${slot.no} · ${slot.categoryName}`;
     els.trackTitle.textContent = slot.title;
     els.trackTitle.title = slot.file.name;
-    els.trackDesc.textContent = `已载入本地文件「${slot.file.name}」。可播放、暂停和拖动进度，也可以继续载入其他槽位做对比试听。`;
+    els.trackDesc.textContent = `已载入本地文件「${slot.file.name}」。只循环前 30 秒，可暂停、拖动进度，或继续载入其他槽位进行对比。`;
     els.discScene.textContent = `SLOT ${slot.no}`;
     els.discGlyph.textContent = slot.glyph;
     setChips([
       ["TYPE", slot.fileType],
       ["SIZE", formatBytes(slot.fileSize)],
-      ["MODE", "循环播放"],
+      ["PREVIEW", "30 秒循环"],
     ]);
     els.trackCredit.textContent = `LOCAL FILE · ${slot.file.name}`;
     els.trackCredit.title = slot.file.name;
+    updateMoodBackdrop(slot);
     restartClass(els.trackTitle, "is-swapping");
     restartClass(els.trackDesc, "is-swapping");
   }
@@ -318,7 +349,7 @@
       } else if (state.isPlaying && state.loading) {
         els.discStatus.textContent = "正在载入本地音频…";
       } else if (state.isPlaying) {
-        els.discStatus.textContent = "本地试听 · 循环播放中";
+        els.discStatus.textContent = "本地试听 · 前 30 秒循环中";
       } else if (state.started) {
         els.discStatus.textContent = "已暂停 · 点击继续";
       } else {
@@ -326,7 +357,7 @@
       }
     }
 
-    document.title = state.isPlaying && slot ? `▶ ${slot.title} · 本地试听台` : "分类 BGM 试听台 · 红果短剧";
+    document.title = state.isPlaying && slot ? `▶ ${slot.title} · 30 秒循环试听` : "压迫感 · 30 秒循环试听 · 红果短剧";
     updateCards();
     updateToolbar();
   }
@@ -384,7 +415,7 @@
     const slot = currentSlot();
     if (!slot) {
       els.timeCurrent.textContent = "00:00";
-      els.timeLabel.textContent = "循环 / --:--";
+      els.timeLabel.textContent = "循环 / 00:30";
       els.seek.value = "0";
       els.seek.style.setProperty("--fill", "0%");
       els.seek.disabled = true;
@@ -392,7 +423,7 @@
       return;
     }
 
-    const duration = Number.isFinite(els.audio.duration) && els.audio.duration > 0 ? els.audio.duration : 0;
+    const duration = previewLimit();
     const currentTime = Number.isFinite(els.audio.currentTime) ? els.audio.currentTime : 0;
     const elapsed = duration > 0 ? clamp(currentTime, 0, duration) : 0;
     const ratio = duration > 0 ? elapsed / duration : 0;
@@ -404,7 +435,7 @@
 
     els.timeCurrent.textContent = formatTime(elapsed);
     els.timeLabel.textContent = `循环 / ${formatTime(duration)}`;
-    els.seek.disabled = duration <= 0;
+    els.seek.disabled = els.audio.readyState < 1;
     els.seek.setAttribute("aria-valuetext", `${formatTime(elapsed)} / ${formatTime(duration)}`);
   }
 
@@ -553,6 +584,15 @@
       loadSlotSource(slot);
     }
 
+    const limit = previewLimit();
+    if (Number.isFinite(limit) && els.audio.currentTime >= limit - 0.05) {
+      try {
+        els.audio.currentTime = 0;
+      } catch (error) {
+        /* metadata may still be loading */
+      }
+    }
+
     state.started = true;
     state.isPlaying = true;
     state.loading = true;
@@ -685,7 +725,7 @@
 
   function seekTo(ratio) {
     if (!currentSlot()) return;
-    const duration = els.audio.duration;
+    const duration = previewLimit();
     if (!Number.isFinite(duration) || duration <= 0) return;
     try {
       els.audio.currentTime = clamp(ratio, 0, 1) * Math.max(0, duration - 0.06);
@@ -756,7 +796,7 @@
 
     const emptySlots = state.slots.filter((slot) => !slot.url);
     if (!emptySlots.length) {
-      showToast("18 个槽位都已载入，可先清空或更换当前音频");
+      showToast(`${TOTAL_TRACKS} 个槽位都已载入，可先清空或更换当前音频`);
       els.batchFileInput.value = "";
       return;
     }
@@ -883,6 +923,7 @@
     CATEGORIES.forEach((category) => {
       category.tracks.forEach((title) => {
         globalIndex += 1;
+        const trackStyle = TRACK_STYLES[(globalIndex - 1) % TRACK_STYLES.length];
         state.slots.push({
           id: `slot-${String(globalIndex).padStart(2, "0")}`,
           index: globalIndex - 1,
@@ -891,8 +932,8 @@
           glyph: GLYPHS[title] || "♪",
           categoryName: category.name,
           categoryEn: category.en,
-          accent: category.accent,
-          accent2: category.accent2,
+          accent: trackStyle.accent,
+          accent2: trackStyle.accent2,
           isLongTitle: title.length > 10 || (/[\u4e00-\u9fa5]/.test(title) && title.length > 6),
           file: null,
           url: null,
@@ -904,32 +945,34 @@
 
     let slotCursor = 0;
     CATEGORIES.forEach((category) => {
-      const header = document.createElement("header");
-      header.className = "slot-category";
-      header.style.setProperty("--cat-accent", category.accent);
+      if (CATEGORIES.length > 1) {
+        const header = document.createElement("header");
+        header.className = "slot-category";
+        header.style.setProperty("--cat-accent", category.accent);
 
-      const left = document.createElement("div");
-      left.className = "slot-category-left";
+        const left = document.createElement("div");
+        left.className = "slot-category-left";
 
-      const no = document.createElement("span");
-      no.className = "slot-category-no";
-      no.textContent = category.no;
+        const no = document.createElement("span");
+        no.className = "slot-category-no";
+        no.textContent = category.no;
 
-      const copy = document.createElement("div");
-      copy.className = "slot-category-copy";
-      const heading = document.createElement("h3");
-      heading.textContent = category.name;
-      const sub = document.createElement("p");
-      sub.textContent = `${category.en} · ${category.tracks.length} TRACKS`;
-      copy.append(heading, sub);
-      left.append(no, copy);
+        const copy = document.createElement("div");
+        copy.className = "slot-category-copy";
+        const heading = document.createElement("h3");
+        heading.textContent = category.name;
+        const sub = document.createElement("p");
+        sub.textContent = `${category.en} · ${category.tracks.length} TRACKS`;
+        copy.append(heading, sub);
+        left.append(no, copy);
 
-      const count = document.createElement("span");
-      count.className = "slot-category-count";
-      count.textContent = `${category.tracks.length} 首`;
+        const count = document.createElement("span");
+        count.className = "slot-category-count";
+        count.textContent = `${category.tracks.length} 首`;
 
-      header.append(left, count);
-      els.slotGrid.appendChild(header);
+        header.append(left, count);
+        els.slotGrid.appendChild(header);
+      }
 
       category.tracks.forEach(() => {
         const slot = state.slots[slotCursor];
@@ -1173,7 +1216,7 @@
       seekActive = true;
       const ratio = Number(els.seek.value) / 1000;
       els.seek.style.setProperty("--fill", `${(ratio * 100).toFixed(2)}%`);
-      const duration = Number.isFinite(els.audio.duration) ? els.audio.duration : 0;
+      const duration = previewLimit();
       els.timeCurrent.textContent = formatTime(ratio * duration);
     });
 
@@ -1227,8 +1270,24 @@
     });
 
     els.audio.addEventListener("ended", () => {
-      state.isPlaying = false;
-      state.loading = false;
+      if (!currentSlot()) return;
+      if (state.isPlaying) {
+        try {
+          els.audio.currentTime = 0;
+        } catch (error) {
+          return;
+        }
+        const loopPromise = els.audio.play();
+        if (loopPromise && typeof loopPromise.catch === "function") {
+          loopPromise.catch(() => {
+            state.isPlaying = false;
+            state.loading = false;
+            updateStateUI();
+          });
+        }
+        return;
+      }
+      state.started = true;
       updateStateUI();
       updateProgressUI();
     });
@@ -1270,6 +1329,7 @@
      --------------------------------------------------------- */
 
   function frame(now) {
+    enforcePreviewLoop();
     drawVisualizer(now || performance.now());
     if (now - lastUiUpdate > 90) {
       lastUiUpdate = now;
@@ -1287,6 +1347,7 @@
     updateProgressUI();
     applyVolume();
     resizeVisualizer();
+    window.setInterval(enforcePreviewLoop, 120);
 
     if (document.fonts && document.fonts.ready) {
       document.fonts.ready.then(resizeVisualizer).catch(() => {});

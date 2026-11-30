@@ -46,17 +46,17 @@ python -m http.server 8000
 └── README.md
 ```
 
-## 分类 BGM 试听台（本地试听）
+## 压迫感 / 反派气场 30 秒循环试听（本地）
 
-页面另外提供 [本地分类试听台](audition.html)，按以下五个分类准备好音频槽位：
+页面另外提供 [30 秒循环试听台](audition.html)，为以下五首 BGM 准备了本地音频槽位：
 
-- **精英对决** — LALALA FUNK、FEVER PITCH
-- **压迫感 / 反派气场** — ARCONJO、HEMIAN、DESTROY(毁灭)、囚笼、RED ALERT
-- **抒情 / 温情时刻** — 阿苏拉则、RISE、天空之城、穿越时空的思念、风居住的街道、River Flows in You
-- **哀伤 / 诀别场景** — CALL OF SILENCE、诀别书、若梦、只要平凡
-- **TONY老师 / “小奶狗”出场** — Stay with me
+- ARCONJO
+- HEMIAN
+- DESTROY(毁灭)
+- 囚笼
+- RED ALERT
 
-该页面不包含这些曲目的音频文件。它只提供本地文件槽位：点击槽位选择你自己电脑里的音频，即可试听；文件不会上传，也不会写入仓库。支持批量载入、播放/暂停、进度、循环和音量控制。
+该页面不包含这些曲目的音频文件。它只提供本地文件槽位：点击槽位选择你自己电脑里的音频，即可循环试听前 30 秒；文件不会上传，也不会写入仓库。支持批量载入、播放/暂停、进度、音量和 30 秒循环。
 
 在线地址：https://kitjay-github.github.io/hongguo-bgm-player/audition.html
 
