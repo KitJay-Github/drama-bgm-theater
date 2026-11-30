@@ -620,7 +620,7 @@
       }
     }
 
-    document.title = state.isPlaying && track ? `▶ ${track.title} · 红果短剧 BGM` : "红果短剧 · BGM 放映厅";
+    document.title = state.isPlaying && track ? `▶ ${track.title} · 免费授权 BGM` : "免费授权 BGM · 红果短剧";
     updateCards();
   }
 

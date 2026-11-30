@@ -357,7 +357,7 @@
       }
     }
 
-    document.title = state.isPlaying && slot ? `▶ ${slot.title} · 30 秒循环试听` : "压迫感 · 30 秒循环试听 · 红果短剧";
+    document.title = state.isPlaying && slot ? `▶ ${slot.title} · 红果短剧 BGM 放映厅` : "红果短剧 BGM 放映厅 · 压迫感 30 秒循环试听";
     updateCards();
     updateToolbar();
   }
