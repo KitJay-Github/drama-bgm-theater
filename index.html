@@ -2,173 +2,206 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#0c0807">
-  <meta name="description" content="红果短剧 BGM 放映厅：压迫感 / 反派气场五首 BGM 的本地 30 秒循环试听，随曲目切换应景文本背景。音频由你在本地选择，文件不会上传。">
-  <title>红果短剧 BGM 放映厅 · 压迫感 30 秒循环试听</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0c0807" id="themeColor">
+  <meta name="description" content="红果短剧 BGM 放映厅：七首内置曲目，七种曲风。点一下播放按钮，主题文本、竖排英文与电影感背景会一起切换成这支曲子的情绪。手机、电脑都顺手。">
+  <meta name="og:title" content="红果短剧 BGM 放映厅 · 七种曲风，一按入戏">
+  <meta name="og:description" content="七首内置曲目，七套曲风主题文本与背景。">
+  <meta name="og:image" content="assets/genres/destroy-thumb.jpg">
+  <title>红果短剧 BGM 放映厅 · 七种曲风，一按入戏</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23ff4f2e'/%3E%3Cpath d='M32 22c8 0 14 5 14 13 0 9-6 15-14 15s-14-6-14-15c0-8 6-13 14-13Z' fill='%23140b07'/%3E%3Cpath d='M33 22c0-5 4-8 9-8-1 5-4 8-9 8Z' fill='%23ffcf8a'/%3E%3C/svg%3E">
+  <link rel="preload" as="image" href="assets/genres/destroy-bg.jpg">
   <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="audition.css">
+  <link rel="stylesheet" href="theater.css">
 </head>
-<body class="audition-page">
-  <a class="skip-link" href="#slots">跳到试听槽位</a>
+<body class="theater-page" data-theme="destroy">
+  <a class="skip-link" href="#playlist">跳到曲目列表</a>
 
-  <div class="ambient" aria-hidden="true">
-    <span class="ambient-orb ambient-orb--one"></span>
-    <span class="ambient-orb ambient-orb--two"></span>
-    <span class="ambient-orb ambient-orb--three"></span>
-    <span class="ambient-grid"></span>
+  <div class="stage-bg" aria-hidden="true">
+    <img class="stage-bg__img is-on" id="bgA" src="assets/genres/destroy-bg.jpg" alt="">
+    <img class="stage-bg__img" id="bgB" alt="">
+    <div class="stage-bg__glow" id="bgGlow"></div>
+    <div class="stage-bg__scrim"></div>
   </div>
   <div class="grain" aria-hidden="true"></div>
 
   <header class="topbar">
-    <a class="brand" href="index.html" aria-label="返回红果短剧 BGM 放映厅">
+    <a class="brand" href="index.html" aria-label="红果短剧 BGM 放映厅首页">
       <span class="brand-mark" aria-hidden="true">果</span>
       <span class="brand-copy">
         <strong>红果短剧</strong>
-        <span>BGM 放映厅 · 30S PREVIEW</span>
+        <span>BGM 放映厅 · 07 GENRES</span>
       </span>
     </a>
 
     <div class="topbar-actions">
-      <button class="import-btn" id="batchLoadBtn" type="button" aria-label="批量载入本地音频">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
-        <span>批量载入音频</span>
-      </button>
-      <input id="batchFileInput" type="file" accept="audio/*,.mp3,.wav,.m4a,.aac,.ogg,.flac" multiple hidden>
+      <span class="live-pill"><span class="live-dot" aria-hidden="true"></span>07 首内置音频</span>
+      <a class="import-btn" href="free-bgm.html" aria-label="打开免费授权 BGM 页面">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h13M12 6l6 6-6 6"/></svg>
+        <span>免费授权 BGM</span>
+      </a>
     </div>
   </header>
 
   <main>
-    <section class="hero audition-hero" aria-labelledby="auditionTitle">
+    <section class="hero theater-hero" aria-labelledby="heroTitle">
+      <span class="hero-watermark" id="heroWatermark" aria-hidden="true">毁灭</span>
       <div class="hero-copy">
-        <p class="hero-kicker"><span class="kicker-line" aria-hidden="true"></span>BGM THEATER · PRESSURE / VILLAIN · 30 SEC LOOP</p>
-        <h1 class="hero-title" id="auditionTitle">压迫感，<br class="hero-break"><span>循环 <span class="hero-em">30 秒</span>。</span></h1>
+        <p class="hero-kicker"><span class="kicker-line" aria-hidden="true"></span>RED FRUIT · BGM THEATER · SEVEN MOODS</p>
+        <h1 class="hero-title theater-title" id="heroTitle">按一下，<br class="hero-break"><span>换一种<span class="hero-em">曲风</span>。</span></h1>
+        <p class="hero-lede">七首曲目已经内置，不用再挑文件。点播放按钮，整套主题会跟着换——应景大字、竖排英文、氛围文案、配色和电影感背景图，一起切到这支曲子的情绪里。</p>
       </div>
       <div class="hero-aside">
-        <p class="hero-lede">把「压迫感 / 反派气场」这 5 首 BGM 放进本地试听台。每首载入后只循环播放前 30 秒。点击槽位，从电脑里选择对应音频文件即可试听；文件只留在浏览器，不会上传。</p>
-        <ul class="hero-metrics" aria-label="试听台特性">
-          <li><strong>05</strong><span>首压迫感曲目</span></li>
-          <li><strong>30S</strong><span>循环试听</span></li>
-          <li><strong>0</strong><span>文件上传</span></li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="player" id="player" data-state="idle" aria-label="压迫感 BGM 试听播放器">
-      <div class="player-halo" aria-hidden="true"></div>
-      <div class="mood-backdrop" id="moodBackdrop" aria-hidden="true">
-        <span class="mood-backdrop__en" id="moodEn">PRESSURE</span>
-        <span class="mood-backdrop__word" id="moodWord">压迫</span>
-        <span class="mood-backdrop__line" id="moodLine">空气先一步跪下，声音还没到场。</span>
-      </div>
-
-      <div class="player-top">
-        <div class="now-playing">
-          <span class="now-dot" aria-hidden="true"></span>
-          <span>NOW AUDITIONING</span>
-          <span class="now-index" id="nowIndex">-- / 05</span>
-        </div>
-        <div class="player-top-right">
-          <span class="player-mood" id="playerMood">LOCAL ONLY</span>
-          <span class="loop-badge">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 1.8"/></svg>
-            30S LOOP
+        <div class="now-cue" id="nowCue" aria-live="polite">
+          <span class="now-cue__label">现在放映的曲风</span>
+          <span class="now-cue__row">
+            <span class="now-cue__no" id="cueNo">01</span>
+            <strong class="now-cue__genre" id="cueGenre">史诗压迫</strong>
           </span>
+          <span class="now-cue__en" id="cueEn">EPIC OPPRESSION</span>
         </div>
-      </div>
-
-      <div class="player-main">
-        <div class="player-info">
-          <p class="scene-kicker" id="sceneKicker">LOCAL AUDITION · 5 SLOTS</p>
-          <h2 class="track-title" id="trackTitle">准备试听</h2>
-          <p class="track-desc" id="trackDesc">点击下方任意槽位，从电脑中选择对应的音频文件。每首只循环播放前 30 秒，也可以一次把 5 首全部载入。</p>
-          <ul class="track-chips" id="trackChips" aria-label="试听信息">
-            <li><b>LOCAL</b>仅本机</li>
-            <li>30 秒循环</li>
-            <li>不上传</li>
-          </ul>
-          <p class="track-credit" id="trackCredit">LOCAL FILE · 尚未载入音频</p>
-        </div>
-
-        <div class="disc-wrap">
-          <div class="disc" id="disc">
-            <canvas id="visualizer" aria-hidden="true"></canvas>
-            <span class="disc-ring disc-ring--outer" aria-hidden="true"></span>
-            <span class="disc-ring disc-ring--inner" aria-hidden="true"></span>
-            <span class="disc-tick disc-tick--one" aria-hidden="true"></span>
-            <span class="disc-tick disc-tick--two" aria-hidden="true"></span>
-            <div class="disc-core">
-              <span class="disc-scene" id="discScene">AUDITION</span>
-              <span class="disc-glyph" id="discGlyph">♪</span>
-              <span class="disc-caption">LOCAL · AUDITION</span>
-            </div>
-          </div>
-          <p class="disc-status" id="discStatus" role="status" aria-live="polite">待载入 · 点击下方卡片选择音频</p>
-        </div>
-      </div>
-
-      <div class="transport">
-        <button class="play-toggle" id="playToggle" type="button" aria-label="请先载入音频">
-          <svg class="icon icon--play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.3v13.4L19 12 8 5.3Z"/></svg>
-          <svg class="icon icon--pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="5" width="3.6" height="14" rx="1.8"/><rect x="13.4" y="5" width="3.6" height="14" rx="1.8"/></svg>
-          <span class="play-toggle__ring" aria-hidden="true"></span>
+        <ul class="hero-metrics" aria-label="放映厅数据">
+          <li><strong>07</strong><span>首内置曲目</span></li>
+          <li><strong>07</strong><span>种曲风主题</span></li>
+          <li><strong>15:22</strong><span>总放映时长</span></li>
+        </ul>
+        <button class="hero-cta" id="startBtn" type="button">
+          <span class="hero-cta__icon" aria-hidden="true">
+            <svg class="icon-play" viewBox="0 0 24 24"><path d="M8 5.3v13.4L19 12 8 5.3Z"/></svg>
+            <svg class="icon-pause" viewBox="0 0 24 24"><rect x="7" y="5" width="3.6" height="14" rx="1.8"/><rect x="13.4" y="5" width="3.6" height="14" rx="1.8"/></svg>
+          </span>
+          <span id="startBtnText">开始放映</span>
         </button>
+      </div>
+    </section>
 
-        <div class="timeline">
-          <div class="time-row">
-            <span class="time-current" id="timeCurrent">00:00</span>
-            <span class="time-label" id="timeLabel">循环 / 00:30</span>
-          </div>
-          <input class="seek" id="seek" type="range" min="0" max="1000" step="1" value="0" aria-label="播放进度" disabled>
+    <section class="selector" aria-labelledby="selectorTitle">
+      <div class="selector-head">
+        <p class="selector-kicker" id="selectorTitle">SELECT A TRACK <span>07 TRACKS</span></p>
+        <p class="selector-hint">按一下按钮即播放对应曲目 · 顶部同步切换曲风</p>
+      </div>
+      <div class="track-tabs" id="trackTabs" role="group" aria-label="七个曲目播放按钮"></div>
+    </section>
+
+    <section class="stage" id="stage" data-state="idle" aria-label="曲风播放器">
+      <div class="stage-card">
+        <div class="stage-art" id="stageArt">
+          <img class="stage-art__img is-on" id="artA" src="assets/genres/destroy-bg.jpg" alt="" decoding="async">
+          <img class="stage-art__img" id="artB" alt="">
+          <span class="stage-art__veil" aria-hidden="true"></span>
+          <span class="stage-art__top">
+            <span class="genre-chip" id="stageChip">曲风 01 · 史诗压迫</span>
+            <span class="stage-art__dur" id="stageDur">02:15</span>
+          </span>
+          <span class="stage-art__word" id="stageWord">毁灭</span>
+          <span class="stage-art__en" id="stageEn">DESTROY</span>
+          <span class="stage-art__eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+          <span class="stage-art__hint" id="stageHint">点击播放，进入「毁灭」</span>
         </div>
 
-        <div class="volume-control">
-          <button class="icon-btn" id="muteBtn" type="button" aria-label="静音">
-            <svg class="icon icon--volume" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.3v5.4h3.8l4.7 3.8V5.5L7.8 9.3H4Z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.6 6a8.8 8.8 0 0 1 0 12"/></svg>
-            <svg class="icon icon--muted" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.3v5.4h3.8l4.7 3.8V5.5L7.8 9.3H4Z"/><path d="m16 9 5 5m0-5-5 5"/></svg>
-          </button>
-          <input class="volume" id="volume" type="range" min="0" max="100" step="1" value="80" aria-label="音量">
+        <div class="stage-body">
+          <div class="stage-head">
+            <p class="stage-kicker" id="stageKicker">NOW IN THEATER · 01 / 07</p>
+            <span class="stage-state" id="stageState">待机</span>
+          </div>
+
+          <h2 class="stage-title" id="stageTitle">DESTROY · 毁灭</h2>
+          <p class="stage-genre" id="stageGenre">史诗压迫 · EPIC OPPRESSION</p>
+          <p class="stage-tagline" id="stageTagline">世界先碎，主角后到。</p>
+          <p class="stage-desc" id="stageDesc">低频像地壳在移位，铜管一层层压上来。反派真正登场的那一刻，连空气都是道具。</p>
+          <ul class="stage-tags" id="stageTags" aria-label="曲风标签">
+            <li>压迫感</li><li>反派登场</li><li>重低音</li>
+          </ul>
+
+          <div class="transport">
+            <div class="transport-main">
+              <div class="transport-buttons">
+                <button class="tbtn" id="prevBtn" type="button" aria-label="上一首">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5.5v13L8.7 12 18 5.5Z"/><rect x="5" y="5" width="2.4" height="14" rx="1.2"/></svg>
+                </button>
+                <button class="play-btn" id="playBtn" type="button" aria-label="播放 DESTROY · 毁灭">
+                  <svg class="icon icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.3v13.4L19 12 8 5.3Z"/></svg>
+                  <svg class="icon icon-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="5" width="3.6" height="14" rx="1.8"/><rect x="13.4" y="5" width="3.6" height="14" rx="1.8"/></svg>
+                  <span class="play-btn__ring" aria-hidden="true"></span>
+                </button>
+                <button class="tbtn" id="nextBtn" type="button" aria-label="下一首">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5.5v13L15.3 12 6 5.5Z"/><rect x="16.6" y="5" width="2.4" height="14" rx="1.2"/></svg>
+                </button>
+                <button class="tbtn tbtn--toggle" id="loopBtn" type="button" aria-label="单曲循环" aria-pressed="false">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5V9a3 3 0 0 1 3-3h10.2M20 13.5V15a3 3 0 0 1-3 3H6.8"/><path d="m15 3.4 2.6 2.6L15 8.6M9 20.6 6.4 18 9 15.4"/></svg>
+                </button>
+              </div>
+
+              <div class="progress">
+                <span class="progress-time" id="curTime">00:00</span>
+                <input class="seek" id="seek" type="range" min="0" max="1000" step="1" value="0" aria-label="播放进度" aria-valuetext="00:00 / 02:15">
+                <span class="progress-time" id="endTime">02:15</span>
+              </div>
+
+              <div class="volume-row">
+                <button class="icon-btn" id="muteBtn" type="button" aria-label="静音" aria-pressed="false">
+                  <svg class="icon icon-volume" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.3v5.4h3.8l4.7 3.8V5.5L7.8 9.3H4Z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.6 6a8.8 8.8 0 0 1 0 12"/></svg>
+                  <svg class="icon icon-muted" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.3v5.4h3.8l4.7 3.8V5.5L7.8 9.3H4Z"/><path d="m16 9 5 5m0-5-5 5"/></svg>
+                </button>
+                <input class="volume" id="volume" type="range" min="0" max="100" step="1" value="80" aria-label="音量">
+                <span class="volume-num" id="volumeNum">80</span>
+              </div>
+            </div>
+
+            <p class="transport-note" id="transportNote">内置音频 · 本地直接播放，不会上传任何文件。</p>
+          </div>
         </div>
       </div>
     </section>
 
-    <div class="audition-toolbar">
-      <p class="audition-count"><strong id="loadedCount">00</strong> / 05 已载入<span>文件只存在当前浏览器</span></p>
-      <div class="audition-toolbar-actions">
-        <button class="mini-btn" id="replaceFileBtn" type="button" disabled>更换当前音频</button>
-        <button class="mini-btn" id="clearAllBtn" type="button" disabled>清空全部</button>
-      </div>
+    <div class="stage-caption" aria-hidden="true">
+      <span id="captionLeft">曲风 / 主题文本 / 背景图，随曲目同步切换</span>
+      <span id="captionRight">07 TRACKS · 07 THEMES</span>
     </div>
 
-    <section class="scenes audition-slots" id="slots" aria-labelledby="slotsTitle">
+    <section class="playlist" id="playlist" aria-labelledby="playlistTitle">
       <div class="section-head">
         <div>
-          <p class="section-kicker">PRESSURE / VILLAIN <span>05 TRACKS</span></p>
-          <h2 id="slotsTitle">压迫感 / 反派气场</h2>
+          <p class="section-kicker">CURATED BY MOOD <span>07 TRACKS</span></p>
+          <h2 id="playlistTitle">七首曲目，七种曲风</h2>
         </div>
-        <p class="section-note">每首只在本地循环前 30 秒。<br>推荐按顺序命名后批量载入，方便对位。</p>
+        <p class="section-note">点任意一张卡片上的播放按钮，整页主题会跟着换。<span class="keys-hint"><br>键盘：<kbd>空格</kbd> 播放 / 暂停 · <kbd>←</kbd> <kbd>→</kbd> 切歌 · <kbd>M</kbd> 静音 · <kbd>L</kbd> 单曲循环</span></p>
       </div>
 
-      <div class="audition-catalog" id="slotGrid"></div>
+      <div class="track-grid" id="trackGrid"></div>
 
-      <div class="import-note audition-note">
-        <span class="import-note__icon" aria-hidden="true">i</span>
-        <p><strong>为什么没有直接内置这些 BGM？</strong>这些曲目多为商业/同人音乐，公开仓库不能直接分发音频。试听台只提供本地文件槽位，每首循环前 30 秒；文件不会上传，刷新后需要重新选择。</p>
+      <div class="import-note theater-note">
+        <span class="import-note__icon" aria-hidden="true">♪</span>
+        <p><strong>关于这些音频与背景图：</strong>曲目来自本地素材库（<code>E:\Download</code>），已随站点内置；不同曲风对应各自的主题文本与背景图，均为本页配套生成，用于氛围展示。请勿将这些音频用于商业用途。</p>
       </div>
     </section>
   </main>
 
   <footer class="footer">
-    <p>本地 30 秒循环试听版不包含任何音频文件。所有音乐均由你在本地选择并循环播放前 30 秒，不会上传、保存到服务器或写入 Git 仓库。可公开托管的免费授权 BGM 收录在独立页面。</p>
+    <p>红果短剧 BGM 放映厅 · 曲风版。七首内置曲目可在线试听，曲风主题文本与背景图随曲目切换；页面不收集、不上传任何数据，音量与循环设置只保存在你自己的浏览器里。</p>
     <p class="footer-meta"><a href="free-bgm.html">免费授权 BGM →</a><span>RED FRUIT · BGM THEATER</span></p>
   </footer>
 
-  <input id="slotFileInput" type="file" accept="audio/*,.mp3,.wav,.m4a,.aac,.ogg,.flac" hidden>
-  <audio id="auditionAudio" preload="metadata"></audio>
+  <div class="mini" id="mini" data-state="idle" aria-label="迷你播放器">
+    <span class="mini__progress" aria-hidden="true"><i id="miniFill"></i></span>
+    <img class="mini__art" id="miniArt" src="assets/genres/destroy-thumb.jpg" alt="">
+    <span class="mini__copy">
+      <strong class="mini__title" id="miniTitle">DESTROY · 毁灭</strong>
+      <span class="mini__genre" id="miniGenre">史诗压迫</span>
+    </span>
+    <button class="mini__btn" id="miniPlay" type="button" aria-label="播放">
+      <svg class="icon icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.3v13.4L19 12 8 5.3Z"/></svg>
+      <svg class="icon icon-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="5" width="3.6" height="14" rx="1.8"/><rect x="13.4" y="5" width="3.6" height="14" rx="1.8"/></svg>
+    </button>
+    <button class="mini__btn mini__btn--ghost" id="miniNext" type="button" aria-label="下一首">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5.5v13L15.3 12 6 5.5Z"/><rect x="16.6" y="5" width="2.4" height="14" rx="1.2"/></svg>
+    </button>
+  </div>
+
+  <audio id="audio" preload="metadata"></audio>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <noscript><p class="noscript">这个试听台需要启用 JavaScript 才能选择本地音频并播放。</p></noscript>
-  <script src="audition.js"></script>
+  <noscript><p class="noscript">这个放映厅需要启用 JavaScript 才能播放音频与切换曲风主题。</p></noscript>
+  <script src="theater.js"></script>
 </body>
 </html>
