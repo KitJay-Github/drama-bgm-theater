@@ -2,6 +2,8 @@
 
 一个可以直接在浏览器里打开的短剧氛围 BGM 播放页。
 
+**在线预览：** https://kitjay-github.github.io/hongguo-bgm-player/
+
 页面内置 6 段由 Web Audio API 实时合成的原创配乐，对应不同短剧名场面：
 
 - 霸总出场
