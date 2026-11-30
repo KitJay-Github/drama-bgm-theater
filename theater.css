@@ -1,5 +1,5 @@
 /* =========================================================
-   红果短剧 · BGM 放映厅（曲风版）
+   短剧 BGM 放映厅（曲风版）
    页面专属样式：主题舞台 / 曲风卡片 / 移动端迷你播放器
    ========================================================= */
 
@@ -36,7 +36,7 @@
 .stage-genre,
 .stage-tags li,
 .play-btn,
-.tbtn--toggle,
+.transport-badge,
 .track-card,
 .track-card__no,
 .track-card__play,
@@ -961,18 +961,25 @@
   transform: scale(0.94);
 }
 
-.tbtn--toggle svg {
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.7;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+.transport-badge {
+  height: 34px;
+  padding: 0 12px;
+  gap: 6px;
+  border-color: var(--accent-soft);
+  color: var(--accent-2);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
 }
 
-.tbtn--toggle[aria-pressed="true"] {
-  border-color: var(--accent-soft);
-  background: var(--accent-glow);
-  color: var(--accent-2);
+.transport-badge svg {
+  width: 12px;
+  height: 12px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .play-btn {
@@ -1417,6 +1424,33 @@
 
 .theater-note {
   margin-top: clamp(18px, 2.4vw, 26px);
+}
+
+.theater-note--disclaimer {
+  border-style: solid;
+  border-color: rgba(255, 180, 92, 0.18);
+  background:
+    linear-gradient(150deg, rgba(255, 180, 92, 0.035), transparent 70%),
+    rgba(248, 237, 221, 0.015);
+}
+
+.theater-note--disclaimer .import-note__icon {
+  background: rgba(255, 180, 92, 0.14);
+  color: var(--amber);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.theater-note a {
+  color: var(--accent-2);
+  text-decoration: underline;
+  text-decoration-color: rgba(248, 237, 221, 0.28);
+  text-underline-offset: 2px;
+}
+
+.theater-note a:hover {
+  color: var(--cream);
 }
 
 .theater-note code {

@@ -1,12 +1,12 @@
-# 红果短剧 BGM 放映厅
+# 短剧 BGM 放映厅
 
 一个带短剧氛围视觉的静态 BGM 播放站。
 
-**在线主页：** https://kitjay-github.github.io/hongguo-bgm-player/
+**在线主页：** https://kitjay-github.github.io/drama-bgm-theater/
 
-主页是「曲风放映厅」：顶部一排 **8 个按钮**——7 个曲目按钮对应七首内置曲目，外加 1 个停止按钮。点哪个按钮就播放哪首；播放时，顶部主题区与整页背景会一起切换到该曲目的曲风（主题大字、竖排英文、氛围文案、强调色、背景图）。
+主页是「曲风放映厅」：顶部一排 **8 个按钮**——7 个曲目按钮对应七首内置曲目，外加 1 个停止按钮。点哪个按钮就播放哪首；**每首只循环播放前 30 秒**，播放时顶部主题区与整页背景会一起切换到该曲目的曲风（主题大字、竖排英文、氛围文案、强调色、背景图）。
 
-| 曲目 | 曲风 | 主题词 | 时长 |
+| 曲目 | 曲风 | 主题词 | 原曲时长 |
 | --- | --- | --- | --- |
 | DESTROY（毁灭） | 史诗压迫 · EPIC OPPRESSION | 毁灭 | 02:14 |
 | 囚笼 | 暗黑悬疑 · DARK SUSPENSE | 囚笼 | 01:13 |
@@ -19,16 +19,16 @@
 ## 主页功能
 
 - 顶部曲目按钮条：7 个曲目按钮 + 1 个停止按钮。再次点击当前曲目按钮可暂停 / 继续；停止按钮会把进度归零并回到待机状态。
+- **每首只循环播放前 30 秒**（不足 30 秒的曲目整首循环）；进度条、时间与卡片时长都按 30 秒预览计算。
 - 切歌时整页主题同步切换：顶部大字水印、曲风标签、舞台封面、氛围文案、强调色、全屏背景图都会变化。
-- 播放 / 暂停、上一首 / 下一首、进度拖动、音量与静音、单曲循环，设置保存在浏览器本地。
-- 曲目播完自动接下一首，最后一首播完停下并提示。
+- 播放 / 暂停、上一首 / 下一首、进度拖动、音量与静音，设置保存在浏览器本地。
 - 响应式：宽屏 8 个按钮排成一行，中屏 4×2，手机 2×4；手机端还有底部迷你播放器（含进度、播放、下一首），并适配刘海屏安全区。
-- 键盘：`空格` 播放 / 暂停，`←` `→` 切歌，`M` 静音，`L` 单曲循环。
+- 键盘：`空格` 播放 / 暂停，`←` `→` 切歌，`M` 静音。
 - 支持系统媒体面板（锁屏 / 键盘媒体键）显示当前曲目并控制播放。
 
 ## 免费授权 BGM 页面
 
-**在线地址：** https://kitjay-github.github.io/hongguo-bgm-player/free-bgm.html
+**在线地址：** https://kitjay-github.github.io/drama-bgm-theater/free-bgm.html
 
 独立页面中保留了 6 段可公开托管、可直接播放的 CC BY 4.0 免费授权 BGM（Kevin MacLeod）：
 
@@ -59,7 +59,7 @@ python -m http.server 8000
 ├── assets/genres/       # 每套曲风的背景图（-bg）与卡片缩略图（-thumb）
 ├── index.html           # 主页：曲风放映厅
 ├── theater.css          # 曲风舞台、卡片、迷你播放器与响应式
-├── theater.js           # 播放控制、主题切换、进度 / 音量 / 循环
+├── theater.js           # 播放控制、30 秒循环、主题切换、进度 / 音量
 ├── free-bgm.html        # 免费授权 BGM 页面
 ├── styles.css           # 公共骨架样式（顶栏 / 页脚 / 氛围层）
 ├── app.js               # 免费授权 BGM 页面播放逻辑
@@ -82,9 +82,15 @@ python -m http.server 8000
 | `audio/life-goes-on.mp3` | Life Goes On.mp3 |
 | `audio/life-struggle.mp3` | Life Struggle.mp3 |
 
-这些音频**不是** CC 授权素材，仅作为本仓库内的氛围演示使用，请勿商用或公开分发。
+这些音频**不是** CC 授权素材，仅作为本仓库内的学习演示使用，请勿商用或公开分发。
 
 `assets/genres/` 下的 7 套背景图与缩略图是按曲风风格程序化生成的抽象画面，不含任何第三方图片素材。
+
+## 免责声明
+
+本项目为个人学习与技术练习作品，所有曲目版权归原作者及版权方所有；页面仅循环播放每首曲目的前 30 秒，仅供学习交流，请勿用于商业用途。如有侵权，请通过 [GitHub Issues](https://github.com/KitJay-Github/drama-bgm-theater/issues) 联系删除，我们会在看到后尽快处理。
+
+`free-bgm.html` 中的免费授权 BGM 不在此免责范围内，其授权信息见 [CREDITS.md](CREDITS.md)。
 
 ## 音乐授权
 
@@ -92,9 +98,9 @@ python -m http.server 8000
 
 > 说明：这些音乐是“免费授权”，不是“无版权”。CC BY 4.0 要求保留作者、曲名、来源和许可信息。
 
-本项目不包含红果短剧平台的原声 BGM；页面不收集、不上传任何用户数据。
+本项目不包含任何第三方平台的原声 BGM；页面不收集、不上传任何用户数据。
 
 ## 部署
 
-- Gitee 源码：https://gitee.com/kitjay/hongguo-bgm-player
-- GitHub 源码 / GitHub Pages：https://github.com/KitJay-Github/hongguo-bgm-player
+- GitHub 源码 / GitHub Pages：https://github.com/KitJay-Github/drama-bgm-theater
+- Gitee 镜像需按同一名称另行创建（本仓库不再内置 Gitee 链接）

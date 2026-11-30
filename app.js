@@ -1,5 +1,5 @@
 /* =========================================================
-   红果短剧 · BGM 放映厅
+   短剧 BGM 放映厅
    内置 BGM：Kevin MacLeod (incompetech.com)
    授权：Creative Commons Attribution 4.0 (CC BY 4.0)
    完整署名见页面「音乐来源与授权」及仓库 CREDITS.md
@@ -210,7 +210,7 @@
   };
 
   try {
-    const savedVolume = window.localStorage.getItem("hg-bgm-volume");
+    const savedVolume = window.localStorage.getItem("drama-bgm-volume");
     if (savedVolume !== null) {
       const parsed = Number(savedVolume);
       if (Number.isFinite(parsed)) state.volume = clamp(parsed / 100, 0, 1);
@@ -620,7 +620,7 @@
       }
     }
 
-    document.title = state.isPlaying && track ? `▶ ${track.title} · 免费授权 BGM` : "免费授权 BGM · 红果短剧";
+    document.title = state.isPlaying && track ? `▶ ${track.title} · 免费授权 BGM` : "免费授权 BGM · 短剧 BGM";
     updateCards();
   }
 
@@ -951,7 +951,7 @@
 
   function persistVolume() {
     try {
-      window.localStorage.setItem("hg-bgm-volume", String(Math.round(state.volume * 100)));
+      window.localStorage.setItem("drama-bgm-volume", String(Math.round(state.volume * 100)));
     } catch (error) {
       /* ignore */
     }

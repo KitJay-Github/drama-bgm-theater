@@ -4,12 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#0c0807" id="themeColor">
-  <meta name="description" content="红果短剧 BGM 放映厅：七首内置曲目，七种曲风。点一下播放按钮，主题文本、竖排英文与电影感背景会一起切换成这支曲子的情绪。手机、电脑都顺手。">
-  <meta name="og:title" content="红果短剧 BGM 放映厅 · 七种曲风，一按入戏">
-  <meta name="og:description" content="七首内置曲目，七套曲风主题文本与背景。">
+  <meta name="description" content="短剧 BGM 放映厅：七首内置曲目、七种曲风，每首仅循环前 30 秒。顶部 8 个按钮选曲，主题文本、配色与电影感背景随曲目切换。仅供学习交流，如有侵权请联系删除。">
+  <meta name="og:title" content="短剧 BGM 放映厅 · 七种曲风，30 秒循环">
+  <meta name="og:description" content="七首内置曲目，每首仅循环前 30 秒；八按钮选曲，曲风文本与背景同步切换。仅供学习交流。">
   <meta name="og:image" content="assets/genres/destroy-thumb.jpg">
-  <title>红果短剧 BGM 放映厅 · 七种曲风，一按入戏</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23ff4f2e'/%3E%3Cpath d='M32 22c8 0 14 5 14 13 0 9-6 15-14 15s-14-6-14-15c0-8 6-13 14-13Z' fill='%23140b07'/%3E%3Cpath d='M33 22c0-5 4-8 9-8-1 5-4 8-9 8Z' fill='%23ffcf8a'/%3E%3C/svg%3E">
+  <title>短剧 BGM 放映厅 · 七种曲风 30 秒循环</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ff4f2e'/%3E%3Cpath d='M26 20v24l20-12-20-12Z' fill='%23140b07'/%3E%3C/svg%3E">
   <link rel="preload" as="image" href="assets/genres/destroy-bg.jpg">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="theater.css">
@@ -26,10 +26,10 @@
   <div class="grain" aria-hidden="true"></div>
 
   <header class="topbar">
-    <a class="brand" href="index.html" aria-label="红果短剧 BGM 放映厅首页">
-      <span class="brand-mark" aria-hidden="true">果</span>
+    <a class="brand" href="index.html" aria-label="短剧 BGM 放映厅首页">
+      <span class="brand-mark" aria-hidden="true">剧</span>
       <span class="brand-copy">
-        <strong>红果短剧</strong>
+        <strong>短剧 BGM</strong>
         <span>BGM 放映厅 · 07 GENRES</span>
       </span>
     </a>
@@ -47,9 +47,9 @@
     <section class="hero theater-hero" aria-labelledby="heroTitle">
       <span class="hero-watermark" id="heroWatermark" aria-hidden="true">毁灭</span>
       <div class="hero-copy">
-        <p class="hero-kicker"><span class="kicker-line" aria-hidden="true"></span>RED FRUIT · BGM THEATER · SEVEN MOODS</p>
+        <p class="hero-kicker"><span class="kicker-line" aria-hidden="true"></span>SHORT DRAMA · BGM THEATER · SEVEN MOODS</p>
         <h1 class="hero-title theater-title" id="heroTitle">按一下，<br class="hero-break"><span>换一种<span class="hero-em">曲风</span>。</span></h1>
-        <p class="hero-lede">七首曲目已经内置，不用再挑文件。点播放按钮，整套主题会跟着换——应景大字、竖排英文、氛围文案、配色和电影感背景图，一起切到这支曲子的情绪里。</p>
+        <p class="hero-lede">七首曲目已经内置，每首只循环播放前 30 秒。点按钮，整套主题会跟着换——应景大字、竖排英文、氛围文案、配色和电影感背景图，一起切到这支曲子的情绪里。仅供学习交流使用。</p>
       </div>
       <div class="hero-aside">
         <div class="now-cue" id="nowCue" aria-live="polite">
@@ -63,7 +63,7 @@
         <ul class="hero-metrics" aria-label="放映厅数据">
           <li><strong>07</strong><span>首内置曲目</span></li>
           <li><strong>07</strong><span>种曲风主题</span></li>
-          <li><strong>15:22</strong><span>总放映时长</span></li>
+          <li><strong>30S</strong><span>循环试听</span></li>
         </ul>
         <button class="hero-cta" id="startBtn" type="button">
           <span class="hero-cta__icon" aria-hidden="true">
@@ -96,7 +96,7 @@
           <span class="stage-art__word" id="stageWord">毁灭</span>
           <span class="stage-art__en" id="stageEn">DESTROY</span>
           <span class="stage-art__eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
-          <span class="stage-art__hint" id="stageHint">点击播放，进入「毁灭」</span>
+          <span class="stage-art__hint" id="stageHint">点击播放 · 循环前 30 秒</span>
         </div>
 
         <div class="stage-body">
@@ -127,15 +127,16 @@
                 <button class="tbtn" id="nextBtn" type="button" aria-label="下一首">
                   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5.5v13L15.3 12 6 5.5Z"/><rect x="16.6" y="5" width="2.4" height="14" rx="1.2"/></svg>
                 </button>
-                <button class="tbtn tbtn--toggle" id="loopBtn" type="button" aria-label="单曲循环" aria-pressed="false">
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5V9a3 3 0 0 1 3-3h10.2M20 13.5V15a3 3 0 0 1-3 3H6.8"/><path d="m15 3.4 2.6 2.6L15 8.6M9 20.6 6.4 18 9 15.4"/></svg>
-                </button>
+                <span class="loop-badge transport-badge" aria-label="每首仅循环前 30 秒">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 2l4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 0 1-3 3H3"/></svg>
+                  30S LOOP
+                </span>
               </div>
 
               <div class="progress">
                 <span class="progress-time" id="curTime">00:00</span>
-                <input class="seek" id="seek" type="range" min="0" max="1000" step="1" value="0" aria-label="播放进度" aria-valuetext="00:00 / 02:15">
-                <span class="progress-time" id="endTime">02:15</span>
+                <input class="seek" id="seek" type="range" min="0" max="1000" step="1" value="0" aria-label="播放进度（前 30 秒循环）" aria-valuetext="00:00 / 00:30（前 30 秒循环）">
+                <span class="progress-time" id="endTime">00:30</span>
               </div>
 
               <div class="volume-row">
@@ -148,15 +149,15 @@
               </div>
             </div>
 
-            <p class="transport-note" id="transportNote">内置音频 · 本地直接播放，不会上传任何文件。</p>
+            <p class="transport-note" id="transportNote">内置音频 · 每首仅循环前 30 秒，不会上传任何文件。</p>
           </div>
         </div>
       </div>
     </section>
 
     <div class="stage-caption" aria-hidden="true">
-      <span id="captionLeft">曲风 / 主题文本 / 背景图，随曲目同步切换</span>
-      <span id="captionRight">07 TRACKS · 07 THEMES</span>
+      <span id="captionLeft">每首仅循环前 30 秒 · 曲风与背景随曲目切换</span>
+      <span id="captionRight">07 TRACKS · 30S LOOP</span>
     </div>
 
     <section class="playlist" id="playlist" aria-labelledby="playlistTitle">
@@ -165,21 +166,21 @@
           <p class="section-kicker">CURATED BY MOOD <span>07 TRACKS</span></p>
           <h2 id="playlistTitle">七首曲目，七种曲风</h2>
         </div>
-        <p class="section-note">点任意一张卡片上的播放按钮，整页主题会跟着换。<span class="keys-hint"><br>键盘：<kbd>空格</kbd> 播放 / 暂停 · <kbd>←</kbd> <kbd>→</kbd> 切歌 · <kbd>M</kbd> 静音 · <kbd>L</kbd> 单曲循环</span></p>
+        <p class="section-note">点任意一张卡片上的播放按钮，整页主题会跟着换。<span class="keys-hint"><br>键盘：<kbd>空格</kbd> 播放 / 暂停 · <kbd>←</kbd> <kbd>→</kbd> 切歌 · <kbd>M</kbd> 静音</span></p>
       </div>
 
       <div class="track-grid" id="trackGrid"></div>
 
-      <div class="import-note theater-note">
-        <span class="import-note__icon" aria-hidden="true">♪</span>
-        <p><strong>关于这些音频与背景图：</strong>曲目来自本地素材库（<code>E:\Download</code>），已随站点内置；不同曲风对应各自的主题文本与背景图，均为本页配套生成，用于氛围展示。请勿将这些音频用于商业用途。</p>
+      <div class="import-note theater-note theater-note--disclaimer">
+        <span class="import-note__icon" aria-hidden="true">i</span>
+        <p><strong>免责声明：</strong>本站为个人学习与技术练习作品，所有曲目版权归原作者及版权方所有；本站仅循环播放每首曲目的前 30 秒，仅供学习交流，请勿用于商业用途。如有侵权，请通过 <a href="https://github.com/KitJay-Github/drama-bgm-theater/issues" target="_blank" rel="noopener noreferrer">GitHub Issues</a> 联系删除，我们会在看到后尽快处理。</p>
       </div>
     </section>
   </main>
 
   <footer class="footer">
-    <p>红果短剧 BGM 放映厅 · 曲风版。七首内置曲目可在线试听，曲风主题文本与背景图随曲目切换；页面不收集、不上传任何数据，音量与循环设置只保存在你自己的浏览器里。</p>
-    <p class="footer-meta"><a href="free-bgm.html">免费授权 BGM →</a><span>RED FRUIT · BGM THEATER</span></p>
+    <p>短剧 BGM 放映厅 · 曲风版。七首内置曲目，每首仅循环前 30 秒；曲风主题文本与背景图随曲目切换；页面不收集、不上传任何数据，音量设置只保存在你自己的浏览器里。<br>本站仅供学习交流，音频版权归原作者及版权方所有，如有侵权请联系删除。</p>
+    <p class="footer-meta"><a href="free-bgm.html">免费授权 BGM →</a><span>SHORT DRAMA · BGM THEATER</span></p>
   </footer>
 
   <div class="mini" id="mini" data-state="idle" aria-label="迷你播放器">

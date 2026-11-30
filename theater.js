@@ -1,6 +1,7 @@
 /* =========================================================
-   红果短剧 · BGM 放映厅（曲风版）
-   七首内置曲目：播放 / 切歌 / 进度 / 音量 / 单曲循环
+   短剧 BGM 放映厅（曲风版）
+   七首内置曲目：每首仅循环前 30 秒
+   播放 / 切歌 / 进度 / 音量
    曲目切换时同步更换主题文本、竖排英文、配色与背景图。
    ========================================================= */
 
@@ -10,6 +11,9 @@
   const $ = (id) => document.getElementById(id);
   const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
   const pad2 = (value) => String(value).padStart(2, "0");
+
+  /* 每首曲目只循环播放前 30 秒（不足 30 秒的整首循环） */
+  const PREVIEW_SECONDS = 30;
 
   const formatTime = (seconds) => {
     if (!Number.isFinite(seconds) || seconds < 0) return "--:--";
@@ -214,7 +218,6 @@
     playBtn: $("playBtn"),
     prevBtn: $("prevBtn"),
     nextBtn: $("nextBtn"),
-    loopBtn: $("loopBtn"),
     seek: $("seek"),
     curTime: $("curTime"),
     endTime: $("endTime"),
@@ -245,9 +248,7 @@
     volume: 0.8,
     muted: false,
     volumeBeforeMute: 0.8,
-    loop: false,
     seeking: false,
-    duration: TRACKS[0].duration,
     token: 0,
   };
 
@@ -265,8 +266,7 @@
      存储
      --------------------------------------------------------- */
 
-  const STORE_VOLUME = "hg-theater-volume";
-  const STORE_LOOP = "hg-theater-loop";
+  const STORE_VOLUME = "drama-bgm-theater-volume";
 
   try {
     const savedVolume = window.localStorage.getItem(STORE_VOLUME);
@@ -274,7 +274,6 @@
       const parsed = Number(savedVolume);
       if (Number.isFinite(parsed)) state.volume = clamp(parsed / 100, 0, 1);
     }
-    state.loop = window.localStorage.getItem(STORE_LOOP) === "1";
   } catch (error) {
     /* storage unavailable */
   }
@@ -285,7 +284,6 @@
   function persistSettings() {
     try {
       window.localStorage.setItem(STORE_VOLUME, String(Math.round(state.volume * 100)));
-      window.localStorage.setItem(STORE_LOOP, state.loop ? "1" : "0");
     } catch (error) {
       /* storage unavailable */
     }
@@ -315,6 +313,35 @@
 
   function setText(element, text) {
     if (element && element.textContent !== text) element.textContent = text;
+  }
+
+  /* ---------------------------------------------------------
+     30 秒循环预览
+     --------------------------------------------------------- */
+
+  function previewSecondsOf(track) {
+    const length = Number.isFinite(track && track.duration) && track.duration > 0 ? track.duration : PREVIEW_SECONDS;
+    return Math.min(PREVIEW_SECONDS, length);
+  }
+
+  function previewLimit() {
+    const track = TRACKS[state.index];
+    const duration = Number.isFinite(els.audio.duration) && els.audio.duration > 0 ? els.audio.duration : track.duration;
+    if (!Number.isFinite(duration) || duration <= 0) return PREVIEW_SECONDS;
+    return Math.min(PREVIEW_SECONDS, duration);
+  }
+
+  function enforcePreviewLoop() {
+    if (!state.playing || state.seeking) return;
+    const limit = previewLimit();
+    if (!Number.isFinite(limit) || limit <= 0) return;
+    if (els.audio.currentTime >= limit - 0.04) {
+      try {
+        els.audio.currentTime = 0;
+      } catch (error) {
+        /* metadata may still be loading */
+      }
+    }
   }
 
   /* 双层图片交叉淡入，避免切换背景时闪白 */
@@ -384,10 +411,10 @@
     setText(els.cueEn, track.genreEn);
 
     setText(els.stageChip, `曲风 ${pad2(index + 1)} · ${track.genre}`);
-    setText(els.stageDur, formatTime(track.duration));
+    setText(els.stageDur, formatTime(previewSecondsOf(track)));
     setText(els.stageWord, track.word);
     setText(els.stageEn, track.en);
-    setText(els.stageHint, `点击播放，进入「${track.word}」`);
+    setText(els.stageHint, `点击播放 · 循环前 ${Math.round(previewSecondsOf(track))} 秒`);
     setText(els.stageKicker, `NOW IN THEATER · ${pad2(index + 1)} / ${pad2(TOTAL)}`);
     setText(els.stageTitle, track.title);
     setText(els.stageGenre, `${track.genre} · ${track.genreEn}`);
@@ -408,7 +435,7 @@
 
     setText(els.miniTitle, track.title);
     setText(els.miniGenre, `${track.genre} · ${track.genreEn}`);
-    setText(els.transportNote, `内置音频 · ${track.credit} · 本地直接播放，不会上传任何文件。`);
+    setText(els.transportNote, `内置音频 · ${track.credit} · 每首仅循环前 ${Math.round(previewSecondsOf(track))} 秒，不会上传任何文件。`);
     els.miniArt.src = track.thumb;
 
     restartClass(els.stageWord, "is-swapping");
@@ -426,8 +453,8 @@
   function updateDocumentTitle() {
     const track = TRACKS[state.index];
     document.title = state.playing
-      ? `▶ ${track.title} · 红果短剧 BGM 放映厅`
-      : "红果短剧 BGM 放映厅 · 七种曲风，一按入戏";
+      ? `▶ ${track.title} · 短剧 BGM 放映厅`
+      : "短剧 BGM 放映厅 · 七种曲风 30 秒循环";
   }
 
   function updateMediaSession(track) {
@@ -435,7 +462,7 @@
     try {
       navigator.mediaSession.metadata = new window.MediaMetadata({
         title: `${track.title} · ${track.word}`,
-        artist: `${track.genre} · 红果短剧 BGM 放映厅`,
+        artist: `${track.genre} · 短剧 BGM 放映厅`,
         album: "BGM 放映厅 · 曲风版",
         artwork: [{ src: track.thumb, sizes: "720x450", type: "image/jpeg" }],
       });
@@ -490,7 +517,7 @@
       card.querySelector(".track-card__title").textContent = track.title;
       card.querySelector(".track-card__tagline").textContent = track.tagline;
       card.querySelector(".track-card__en").textContent = track.genreEn;
-      card.querySelector(".track-card__dur").textContent = formatTime(track.duration);
+      card.querySelector(".track-card__dur").textContent = formatTime(previewSecondsOf(track));
 
       els.trackGrid.appendChild(card);
       cardEls.set(track.id, card);
@@ -546,7 +573,7 @@
       tab.querySelector(".track-tab__no").textContent = pad2(index + 1);
       tab.querySelector(".track-tab__name").textContent = track.title;
       tab.querySelector(".track-tab__genre").textContent = track.genre;
-      tab.title = `${track.title} · ${track.genre} · ${formatTime(track.duration)}`;
+      tab.title = `${track.title} · ${track.genre} · 循环前 ${Math.round(previewSecondsOf(track))} 秒`;
 
       els.trackTabs.appendChild(tab);
       tabEls.set(track.id, tab);
@@ -666,10 +693,10 @@
   function updateProgress() {
     if (state.seeking) return;
     const audio = els.audio;
-    const fallback = TRACKS[state.index].duration;
-    const duration = Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : fallback;
+    const duration = previewLimit();
     const current = Number.isFinite(audio.currentTime) && audio.currentTime > 0 ? audio.currentTime : 0;
-    const ratio = duration > 0 ? clamp(current / duration, 0, 1) : 0;
+    const elapsed = clamp(current, 0, duration);
+    const ratio = duration > 0 ? elapsed / duration : 0;
     const percent = `${(ratio * 100).toFixed(2)}%`;
 
     if (!state.seeking) {
@@ -678,10 +705,10 @@
       els.miniFill.style.width = percent;
     }
 
-    setText(els.curTime, formatTime(current));
+    setText(els.curTime, formatTime(elapsed));
     setText(els.endTime, formatTime(duration));
     els.seek.disabled = !els.audio.src;
-    els.seek.setAttribute("aria-valuetext", `${formatTime(current)} / ${formatTime(duration)}`);
+    els.seek.setAttribute("aria-valuetext", `${formatTime(elapsed)} / ${formatTime(duration)}（前 30 秒循环）`);
   }
 
   function updateVolumeUI() {
@@ -692,12 +719,6 @@
     els.muteBtn.classList.toggle("is-muted", state.muted);
     els.muteBtn.setAttribute("aria-label", state.muted ? "取消静音" : "静音");
     els.muteBtn.setAttribute("aria-pressed", String(state.muted));
-  }
-
-  function updateLoopUI() {
-    els.loopBtn.setAttribute("aria-pressed", String(state.loop));
-    els.loopBtn.setAttribute("aria-label", state.loop ? "关闭单曲循环" : "单曲循环");
-    els.loopBtn.title = state.loop ? "单曲循环：开" : "单曲循环：关";
   }
 
   /* ---------------------------------------------------------
@@ -766,12 +787,12 @@
     els.audio.dataset.trackId = track.id;
     els.audio.src = track.src;
     els.audio.load();
-    state.duration = track.duration;
   }
 
   function startProgressLoop() {
     if (progressRaf !== null) return;
     const tick = () => {
+      enforcePreviewLoop();
       updateProgress();
       progressRaf = window.requestAnimationFrame(tick);
     };
@@ -795,14 +816,14 @@
     }
 
     const audio = els.audio;
-    const duration = Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : track.duration;
+    const limit = previewLimit();
 
     if (state.error || audio.error) {
       loadSource(track);
       state.error = false;
     }
 
-    if (audio.currentTime >= duration - 0.08) {
+    if (audio.currentTime >= limit - 0.08) {
       try {
         audio.currentTime = 0;
       } catch (error) {
@@ -904,7 +925,6 @@
     state.started = false;
     state.error = false;
     state.loading = false;
-    state.duration = TRACKS[nextIndex].duration;
 
     if (sourceMatches(TRACKS[nextIndex])) {
       try {
@@ -963,19 +983,10 @@
     persistSettings();
   }
 
-  function toggleLoop() {
-    state.loop = !state.loop;
-    updateLoopUI();
-    persistSettings();
-    showToast(state.loop ? "已开启单曲循环" : "已关闭单曲循环");
-  }
-
   function seekTo(ratio) {
-    const duration = Number.isFinite(els.audio.duration) && els.audio.duration > 0
-      ? els.audio.duration
-      : TRACKS[state.index].duration;
-    if (!Number.isFinite(duration) || duration <= 0) return;
-    const target = clamp(ratio, 0, 1) * duration;
+    const limit = previewLimit();
+    if (!Number.isFinite(limit) || limit <= 0) return;
+    const target = clamp(ratio, 0, 1) * Math.max(0, limit - 0.05);
     try {
       els.audio.currentTime = target;
     } catch (error) {
@@ -989,28 +1000,27 @@
      --------------------------------------------------------- */
 
   function handleEnded() {
-    if (state.loop) {
-      try {
-        els.audio.currentTime = 0;
-      } catch (error) {
-        /* ignore */
-      }
-      play();
+    if (!state.playing) {
+      state.started = true;
+      updatePlayUI();
+      updateProgress();
       return;
     }
 
-    if (state.index < TOTAL - 1) {
-      selectTrack(state.index + 1, true);
-      showToast(`继续放映「${TRACKS[state.index].title}」`);
+    /* 30 秒预览循环：播完（短曲）从头继续 */
+    try {
+      els.audio.currentTime = 0;
+    } catch (error) {
       return;
     }
-
-    state.playing = false;
-    state.started = true;
-    stopProgressLoop();
-    updatePlayUI();
-    updateProgress();
-    showToast("七首曲目已放映完毕，点击任意卡片可以重新开始");
+    const promise = els.audio.play();
+    if (promise && typeof promise.catch === "function") {
+      promise.catch(() => {
+        state.playing = false;
+        stopProgressLoop();
+        updatePlayUI();
+      });
+    }
   }
 
   function bindEvents() {
@@ -1033,8 +1043,6 @@
       ensureAudioGraph();
       step(1, true);
     });
-
-    els.loopBtn.addEventListener("click", toggleLoop);
 
     els.miniPlay.addEventListener("click", () => {
       ensureAudioGraph();
@@ -1113,14 +1121,13 @@
     });
 
     els.audio.addEventListener("loadedmetadata", () => {
-      if (Number.isFinite(els.audio.duration) && els.audio.duration > 0) {
-        state.duration = els.audio.duration;
-        setText(els.stageDur, formatTime(state.duration));
-      }
+      setText(els.stageDur, formatTime(previewLimit()));
       updateProgress();
     });
 
     els.audio.addEventListener("durationchange", updateProgress);
+
+    els.audio.addEventListener("timeupdate", enforcePreviewLoop);
 
     els.audio.addEventListener("playing", () => {
       state.loading = false;
@@ -1208,9 +1215,6 @@
     if (key === "m") {
       event.preventDefault();
       toggleMute();
-    } else if (key === "l") {
-      event.preventDefault();
-      toggleLoop();
     }
   }
 
@@ -1223,7 +1227,6 @@
     buildTabs();
     bindEvents();
     updateVolumeUI();
-    updateLoopUI();
     applyVolume();
     renderTheme(TRACKS[0], 0);
     updatePlayUI();
